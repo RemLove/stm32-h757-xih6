@@ -1,0 +1,32 @@
+# ===== 构建产物（CM4 / CM7 双核）=====
+Test/Makefile/CM4/build/
+Test/Makefile/CM7/build/
+build/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.lst
+*.list
+*.axf
+*.crf
+*.dep
+*.lnp
+*.htm
+*.build_log.htm
+*.scvd
+
+# ===== CubeMX / IDE 临时文件 =====
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ===== CMSIS DSP / NN 数学库（178MB，当前 Makefile 未引用，编译不需要）=====
+# 若要使用 DSP（arm_math.h / FFT / 滤波），删掉下面两行再重新提交即可
+Test/Drivers/CMSIS/DSP/
+Test/Drivers/CMSIS/NN/
