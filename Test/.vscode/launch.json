@@ -2,14 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "STM32H747 CM7",
+      "name": "STM32H757 CM7",
       "cwd": "${workspaceFolder}",
-      "executable": "${workspaceFolder}/Makefile/CM7/build/test_CM7.elf",
+      "executable": "${workspaceFolder}/Makefile/CM7/build/Test_CM7.elf",
       "request": "launch",
       "type": "cortex-debug",
       "servertype": "openocd",
       "serverpath": "D:/Tools/openocd/bin/openocd.exe",
-      "device": "STM32H747XIHx",
+      "device": "STM32H757XIHx",
       "interface": "swd",
       "configFiles": [
         "interface/cmsis-dap.cfg",
@@ -26,14 +26,14 @@
       ]
     },
     {
-      "name": "STM32H747 CM7 Flash Only",
+      "name": "STM32H757 CM7 Flash Only",
       "cwd": "${workspaceFolder}",
-      "executable": "${workspaceFolder}/Makefile/CM7/build/test_CM7.elf",
+      "executable": "${workspaceFolder}/Makefile/CM7/build/Test_CM7.elf",
       "request": "launch",
       "type": "cortex-debug",
       "servertype": "openocd",
       "serverpath": "D:/Tools/openocd/bin/openocd.exe",
-      "device": "STM32H747XIHx",
+      "device": "STM32H757XIHx",
       "interface": "swd",
       "configFiles": [
         "interface/cmsis-dap.cfg",
@@ -51,14 +51,14 @@
       ]
     },
     {
-      "name": "STM32H747 CM4",
+      "name": "STM32H757 CM4",
       "cwd": "${workspaceFolder}",
-      "executable": "${workspaceFolder}/Makefile/CM4/build/test_CM4.elf",
+      "executable": "${workspaceFolder}/Makefile/CM4/build/Test_CM4.elf",
       "request": "launch",
       "type": "cortex-debug",
       "servertype": "openocd",
       "serverpath": "D:/Tools/openocd/bin/openocd.exe",
-      "device": "STM32H747XIHx",
+      "device": "STM32H757XIHx",
       "interface": "swd",
       "configFiles": [
         "interface/cmsis-dap.cfg",
@@ -75,14 +75,14 @@
       ]
     },
     {
-      "name": "STM32H747 CM4 Flash Only",
+      "name": "STM32H757 CM4 Flash Only",
       "cwd": "${workspaceFolder}",
-      "executable": "${workspaceFolder}/Makefile/CM4/build/test_CM4.elf",
+      "executable": "${workspaceFolder}/Makefile/CM4/build/Test_CM4.elf",
       "request": "launch",
       "type": "cortex-debug",
       "servertype": "openocd",
       "serverpath": "D:/Tools/openocd/bin/openocd.exe",
-      "device": "STM32H747XIHx",
+      "device": "STM32H757XIHx",
       "interface": "swd",
       "configFiles": [
         "interface/cmsis-dap.cfg",
@@ -100,14 +100,14 @@
       ]
     },
     {
-      "name": "STM32H747 CM4 Attach",
+      "name": "STM32H757 CM4 Attach",
       "cwd": "${workspaceFolder}",
-      "executable": "${workspaceFolder}/Makefile/CM4/build/test_CM4.elf",
+      "executable": "${workspaceFolder}/Makefile/CM4/build/Test_CM4.elf",
       "request": "attach",
       "type": "cortex-debug",
       "servertype": "openocd",
       "serverpath": "D:/Tools/openocd/bin/openocd.exe",
-      "device": "STM32H747XIHx",
+      "device": "STM32H757XIHx",
       "interface": "swd",
       "configFiles": [
         "interface/cmsis-dap.cfg",

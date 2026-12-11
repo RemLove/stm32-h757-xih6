@@ -1,0 +1,43 @@
+{
+  "version": 4,
+  "configurations": [
+    {
+      "name": "CM7",
+      "includePath": [
+        "${workspaceFolder}/CM7/Core/Inc",
+        "${workspaceFolder}/Drivers/STM32H7xx_HAL_Driver/Inc",
+        "${workspaceFolder}/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy",
+        "${workspaceFolder}/Drivers/CMSIS/Device/ST/STM32H7xx/Include",
+        "${workspaceFolder}/Drivers/CMSIS/Include"
+      ],
+      "defines": [
+        "USE_HAL_DRIVER",
+        "STM32H757xx",
+        "DCORE_CM7",
+        "USE_PWR_LDO_SUPPLY"
+      ],
+      "compilerPath": "arm-none-eabi-gcc",
+      "cStandard": "c11",
+      "intelliSenseMode": "gcc-arm"
+    },
+    {
+      "name": "CM4",
+      "includePath": [
+        "${workspaceFolder}/CM4/Core/Inc",
+        "${workspaceFolder}/Drivers/STM32H7xx_HAL_Driver/Inc",
+        "${workspaceFolder}/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy",
+        "${workspaceFolder}/Drivers/CMSIS/Device/ST/STM32H7xx/Include",
+        "${workspaceFolder}/Drivers/CMSIS/Include"
+      ],
+      "defines": [
+        "USE_HAL_DRIVER",
+        "STM32H757xx",
+        "DCORE_CM4",
+        "USE_PWR_LDO_SUPPLY"
+      ],
+      "compilerPath": "arm-none-eabi-gcc",
+      "cStandard": "c11",
+      "intelliSenseMode": "gcc-arm"
+    }
+  ]
+}

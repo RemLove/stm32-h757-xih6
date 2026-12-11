@@ -3,8 +3,8 @@
   "tasks": [
     {
       "label": "build CM7",
-      "type": "shell",
-      "command": "make",
+      "type": "process",
+      "command": "D:/VS Code/w64devkit/bin/make.exe",
       "args": [],
       "options": {
         "cwd": "${workspaceFolder}/Makefile/CM7"
@@ -17,8 +17,8 @@
     },
     {
       "label": "build CM4",
-      "type": "shell",
-      "command": "make",
+      "type": "process",
+      "command": "D:/VS Code/w64devkit/bin/make.exe",
       "args": [],
       "options": {
         "cwd": "${workspaceFolder}/Makefile/CM4"
@@ -43,7 +43,7 @@
         "-c",
         "reset halt",
         "-c",
-        "program Makefile/CM7/build/test_CM7.elf verify",
+        "program Makefile/CM7/build/Test_CM7.elf verify",
         "-c",
         "reset run",
         "-c",
@@ -72,7 +72,7 @@
         "-c",
         "reset halt",
         "-c",
-        "program Makefile/CM4/build/test_CM4.elf verify",
+        "program Makefile/CM4/build/Test_CM4.elf verify",
         "-c",
         "reset run",
         "-c",

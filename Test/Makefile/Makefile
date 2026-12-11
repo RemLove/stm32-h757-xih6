@@ -83,19 +83,20 @@ endif
 
 
 # default action: build all
+.PHONY: all clean
+
 all:
-	cd null && $(MAKE)
-	cd null && $(MAKE)
-	
+	cd CM7 && "$(MAKE)"
+	cd CM4 && "$(MAKE)"
 
 
-		
 
 #######################################
 # clean up
 #######################################
 clean:
-	-rm -fR $(EXEC)
+	-cd CM7 && "$(MAKE)" clean
+	-cd CM4 && "$(MAKE)" clean
   
 #######################################
 # dependencies
