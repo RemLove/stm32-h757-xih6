@@ -44,34 +44,9 @@
       ],
       "preLaunchTask": "build CM7",
       "showDevDebugOutput": "raw",
-      "runToEntryPoint": "main",
       "postLaunchCommands": [
         "monitor reset run",
         "disconnect"
-      ]
-    },
-    {
-      "name": "STM32H757 CM4",
-      "cwd": "${workspaceFolder}",
-      "executable": "${workspaceFolder}/Makefile/CM4/build/Test_CM4.elf",
-      "request": "launch",
-      "type": "cortex-debug",
-      "servertype": "openocd",
-      "serverpath": "D:/Tools/openocd/bin/openocd.exe",
-      "device": "STM32H757XIHx",
-      "interface": "swd",
-      "configFiles": [
-        "interface/cmsis-dap.cfg",
-        "target/stm32h7x_dual_bank.cfg"
-      ],
-      "searchDir": [
-        "D:/Tools/openocd/openocd/scripts"
-      ],
-      "runToEntryPoint": "main",
-      "preLaunchTask": "build CM4",
-      "showDevDebugOutput": "raw",
-      "postRestartCommands": [
-        "monitor reset halt"
       ]
     },
     {
@@ -93,38 +68,10 @@
       ],
       "preLaunchTask": "build CM4",
       "showDevDebugOutput": "raw",
-      "runToEntryPoint": "main",
       "postLaunchCommands": [
         "monitor reset run",
         "disconnect"
       ]
-    },
-    {
-      "name": "STM32H757 CM4 Attach",
-      "cwd": "${workspaceFolder}",
-      "executable": "${workspaceFolder}/Makefile/CM4/build/Test_CM4.elf",
-      "request": "attach",
-      "type": "cortex-debug",
-      "servertype": "openocd",
-      "serverpath": "D:/Tools/openocd/bin/openocd.exe",
-      "device": "STM32H757XIHx",
-      "interface": "swd",
-      "configFiles": [
-        "interface/cmsis-dap.cfg",
-        "target/stm32h7x_dual_bank.cfg"
-      ],
-      "searchDir": [
-        "D:/Tools/openocd/openocd/scripts"
-      ],
-      "numberOfProcessors": 2,
-      "targetProcessor": 1,
-      "openOCDPreConfigLaunchCommands": [
-        "set DUAL_CORE 1"
-      ],
-      "postLaunchCommands": [
-        "monitor halt"
-      ],
-      "showDevDebugOutput": "raw"
     }
   ]
 }
