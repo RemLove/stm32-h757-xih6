@@ -71,7 +71,7 @@ static void MPU_Config(void);
 /* USER CODE BEGIN 0 */
 extern volatile uint8_t rx_buff[128];
 extern volatile uint8_t rx_flag;
-extern volatile uint32_t rx_count;
+extern volatile uint8_t rx_count;
 /* USER CODE END 0 */
 
 /**
@@ -146,8 +146,7 @@ int main(void)
   MX_DMA_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-  uint8_t str[] = "hello stm32h7\r\n";
-  HAL_UART_Receive_IT(&huart1, (uint8_t *)rx_buff, 1);
+  HAL_UART_Receive_IT(&huart1, (uint8_t *)&rx_buff[rx_count], 1);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -155,14 +154,14 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    HAL_UART_Transmit(&huart1, str, sizeof(str), 1000);
-    if (rx_flag == 1) // 接收到数据了
+
+    /* USER CODE BEGIN 3 */
+    if (rx_flag == 1)
     {
       rx_flag = 0;
-      HAL_UART_Transmit(&huart1, (uint8_t *)&rx_count, sizeof(rx_count), 1000);
+      HAL_UART_Transmit(&huart1, (uint8_t *)rx_buff, rx_count, 10);
+      // rx_count = 0;
     }
-    HAL_Delay(1000); // 1s打印一次
-    /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
 }
