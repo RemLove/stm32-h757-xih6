@@ -63,6 +63,7 @@ C_SOURCES =  \
 ../../CM7/Core/Src/gpio.c \
 ../../CM7/Core/Src/dma.c \
 ../../CM7/Core/Src/usart.c \
+../../CM7/Core/Src/mpu.c \
 ../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c \
 ../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c
 

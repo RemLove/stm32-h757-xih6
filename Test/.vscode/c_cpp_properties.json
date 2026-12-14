@@ -13,7 +13,7 @@
       "defines": [
         "USE_HAL_DRIVER",
         "STM32H757xx",
-        "DCORE_CM7",
+        "CORE_CM7",
         "USE_PWR_LDO_SUPPLY"
       ],
       "compilerPath": "arm-none-eabi-gcc",
@@ -32,7 +32,7 @@
       "defines": [
         "USE_HAL_DRIVER",
         "STM32H757xx",
-        "DCORE_CM4",
+        "CORE_CM4",
         "USE_PWR_LDO_SUPPLY"
       ],
       "compilerPath": "arm-none-eabi-gcc",
