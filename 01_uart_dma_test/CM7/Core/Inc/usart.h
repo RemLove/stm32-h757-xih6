@@ -39,6 +39,7 @@ extern "C"
 #define RX_BUFFER_SIZE 128
   extern volatile uint8_t rx_buffer[RX_BUFFER_SIZE];
   extern volatile uint16_t count;
+  extern volatile uint8_t it_flag;
   /* USER CODE END Private defines */
 
   void MX_USART1_UART_Init(void);

@@ -40,6 +40,7 @@ MEMORY
 FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 1024K
 RAM (xrw)      : ORIGIN = 0x20000000, LENGTH = 128K
 ITCMRAM (xrw)      : ORIGIN = 0x00000000, LENGTH = 64K
+RAM_AXI (xrw)      : ORIGIN = 0x24000000, LENGTH = 512K
 }
 /* Highest address of the user mode stack */
 _estack = 0x20020000;    /* end of RAM */
@@ -205,7 +206,11 @@ SECTIONS
 
   PROVIDE( __bss_start = __tbss_start );
   PROVIDE( __bss_size = __bss_end - __bss_start );
-
+    /* 默认定义 buff 在 DTCM 段，DMA 无法访问，需要自己把 buff 定义到 AXI 段 */
+  .axi(NOLOAD):
+  {
+    *(.axi)       /* 收集所有名叫 .axi 的内容 */
+  }>RAM_AXI       /* 放进上面声明的 RAM_AXI 区 */
 
   /* User_heap_stack section, used to check that there is enough RAM left */
   ._user_heap_stack (NOLOAD) :

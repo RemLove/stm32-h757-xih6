@@ -21,7 +21,9 @@
 #include "usart.h"
 
 /* USER CODE BEGIN 0 */
-
+volatile uint16_t count = 0;
+volatile uint8_t rx_buffer[RX_BUFFER_SIZE] __attribute__((section(".axi")));
+volatile uint8_t it_flag = 0;
 /* USER CODE END 0 */
 
 UART_HandleTypeDef huart1;

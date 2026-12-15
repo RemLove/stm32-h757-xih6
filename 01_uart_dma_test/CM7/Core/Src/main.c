@@ -51,8 +51,7 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-volatile uint8_t rx_buffer[RX_BUFFER_SIZE] = {0};
-volatile uint16_t count = 0;
+
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -150,7 +149,20 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+    if (it_flag == 1)
+    {
+      it_flag = 0;
+      printf("收到字节数为:%d\r\n", count);
+      for (uint8_t i = 0; i < count; i++)
+      {
+        printf("收到的数据是:%d", rx_buffer[i]);
+      }
+      printf("\r\n");
+      if (count >= 128)
+      {
+        count = 0;
+      }
+    }
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */

@@ -249,8 +249,9 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
   if (huart->Instance == USART1) // 如果是串口1的中断
   {
     count = Size;
-    printf("收到字节数为:%d\r\n", count);
-    printf("收到的数据为:%s\r\n", rx_buffer);
+    it_flag = 1;
+    // 开启串口空闲中断
+    HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rx_buffer, RX_BUFFER_SIZE);
   }
 }
 /* USER CODE END 1 */
