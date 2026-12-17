@@ -35,13 +35,15 @@ extern "C"
 
   extern UART_HandleTypeDef huart1;
 
-  /* USER CODE BEGIN Private defines */
-
+/* USER CODE BEGIN Private defines */
+#define UART_RX_BUFFER_SIZE 128U
+#define DCACHE_LINE_SIZE 32U
   /* USER CODE END Private defines */
 
   void MX_USART1_UART_Init(void);
 
   /* USER CODE BEGIN Prototypes */
+  extern volatile uint8_t rx_buffer[UART_RX_BUFFER_SIZE];
 
   /* USER CODE END Prototypes */
 

@@ -209,9 +209,9 @@ SECTIONS
 
   .axi(NOLOAD):
   {
-    .=ALIGN(32);
+    . = ALIGN(32);
     *(.axi);
-    .=ALIGN(32);
+    . = ALIGN(32);
   }>AXI
 
   /* User_heap_stack section, used to check that there is enough RAM left */

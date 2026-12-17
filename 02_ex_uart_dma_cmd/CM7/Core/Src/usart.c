@@ -21,8 +21,8 @@
 #include "usart.h"
 
 /* USER CODE BEGIN 0 */
-/* 默认是在0x2000 0000 需要改到我们对应的位置 axi */
-__attribute__((section(".axi")), aligned(DCACHE_LINE_SIZE)) volatile uint8_t rx_buffer[UART_RX_BUFFER_SIZE];
+/*默认是在0x2000 0000 需要改到我们对应的位置 axi */
+__attribute__((section(".axi"), aligned(DCACHE_LINE_SIZE))) volatile uint8_t rx_buffer[UART_RX_BUFFER_SIZE];
 
 /* USER CODE END 0 */
 

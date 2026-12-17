@@ -22,6 +22,8 @@
 #include "stm32h7xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "usart.h"
+#include <string.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -243,7 +245,55 @@ void USART1_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
+static const uint8_t uart_led_on[] = "led on";
+static const uint8_t uart_led_off[] = "led off";
+/* 失效Deche */
+static void USRT1_InvalidateDache(void)
+{
+  // 1.对齐下边界
+  uint32_t addr = (uint32_t)rx_buffer;
+  uint32_t addr_start = (addr) & ~(DCACHE_LINE_SIZE - 1);
+  // 2.对齐上边界
+  uint32_t addr_end = (addr + UART_RX_BUFFER_SIZE + DCACHE_LINE_SIZE - 1) & ~(DCACHE_LINE_SIZE - 1);
+  // 3.失效
+  SCB_InvalidateDCache_by_Addr((uint32_t *)addr_start, (int32_t)(addr_end - addr_start));
+}
+
+// 空闲回调事件 1.串口空闲 2.缓冲区收满
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 {
+  uint16_t rx_size = 0;
+  char cmd[UART_RX_BUFFER_SIZE + 1];
+  if (huart->Instance == USART1)
+  {
+    /* 1.失效Deche */
+    USRT1_InvalidateDache();
+    /* 2.检查size合法 */
+    if (Size > 0 && Size < UART_RX_BUFFER_SIZE)
+    {
+      rx_size = Size;
+    }
+    else
+    {
+      rx_size = UART_RX_BUFFER_SIZE;
+    }
+    /* 3.把缓冲区里面的数据拷贝到cmd区*/
+    memcpy(cmd, rx_buffer, rx_size);
+    cmd[rx_size] = '\0';
+    /* 4.解析命令 */
+    // 这里为什么不用 Clean D-Cache。​ 11.4 的口诀是“TX 用 Clean"，但这两行没调——因为消息是 const，
+    // 链接进 .rodata 段、放在 Flash：const 永远不会被 CPU 修改，
+    // Cache 里不可能有比 Flash 更新的脏数据，所以没有一致性问题，DMA 直接从 Flash 读就行。
+    if (strstr(cmd, "led on") != NULL)
+    {
+      HAL_UART_Transmit_DMA(&huart1, uart_led_on, sizeof(uart_led_on) - 1);
+    }
+    if (strstr(cmd, "led off") != NULL)
+    {
+      HAL_UART_Transmit_DMA(&huart1, uart_led_off, sizeof(uart_led_off) - 1);
+    }
+    /* 5.重新使能串口空闲中断 */
+    HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rx_buffer, UART_RX_BUFFER_SIZE);
+  }
 }
 /* USER CODE END 1 */
