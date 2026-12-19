@@ -27,7 +27,7 @@ void BL24C16F_ReadByte(BL24C16F_HandleTypeDef *hdev, uint16_t addr, uint8_t *dat
 void BL24C16F_WriteByte(BL24C16F_HandleTypeDef *hdev, uint16_t addr, uint8_t *data);
 
 // 读多个字节 读哪的 读几个 放在哪
-void BL24C16F_ReadByte(BL24C16F_HandleTypeDef *hdev, uint16_t addr, uint8_t *data, uint16_t len);
+void BL24C16F_Read(BL24C16F_HandleTypeDef *hdev, uint16_t addr, uint8_t *data, uint16_t len);
 // 写多个字节 写在哪 写几个 写啥
-void BL24C16F_WriteByte(BL24C16F_HandleTypeDef *hdev, uint16_t addr, uint8_t *data, uint16_t len);
+void BL24C16F_Write(BL24C16F_HandleTypeDef *hdev, uint16_t addr, uint8_t *data, uint16_t len);
 #endif
