@@ -150,12 +150,13 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
     RTC_Read(&h, &m, &s, &y, &mon, &d, &wd);
     printf("20%02u-%02u-%02u %02u:%02u:%02u Weekday=%u\r\n",
            y, mon, d, h, m, s, wd);
     HAL_IWDG_Refresh(&hiwdg1);
     HAL_Delay(500);
-    /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
 }
