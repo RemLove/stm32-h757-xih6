@@ -65,7 +65,7 @@ C_SOURCES =  \
 ../../CM7/Core/Src/sysmem.c \
 ../../CM7/Core/Src/syscalls.c \
 ../../CM7/Core/Src/qspi.c \
-../../BSP/Src/norflash.c
+../../BSP/W25Q265/Src/norflash.c
 
 
 # ASM sources
